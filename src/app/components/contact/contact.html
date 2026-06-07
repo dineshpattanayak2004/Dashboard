@@ -1,0 +1,45 @@
+<div class="contact">
+  <div class="contact-card">
+    <div class="contact-heading">
+      <p>Connect with us</p>
+      <h2>Contact Us</h2>
+      <span>Share your message and we’ll get back to you quickly.</span>
+    </div>
+
+    <form (submit)="onSubmit($event)">
+      <div class="field-row">
+        <input
+          type="text"
+          placeholder="Your Name"
+          [(ngModel)]="name"
+          name="name"
+          autocomplete="name"
+        />
+        <input
+          type="email"
+          placeholder="Your Email"
+          [(ngModel)]="email"
+          name="email"
+          autocomplete="email"
+        />
+      </div>
+
+      <textarea
+        placeholder="Your Message"
+        [(ngModel)]="message"
+        name="message"
+        rows="6"
+      ></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <div class="success-popup" *ngIf="showSuccess">
+    <div class="popup-card">
+      <h3>Success!</h3>
+      <p>Your form is sent successfully.</p>
+      <button type="button" (click)="closePopup()">Close</button>
+    </div>
+  </div>
+</div>
